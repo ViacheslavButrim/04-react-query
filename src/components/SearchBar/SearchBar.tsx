@@ -24,7 +24,7 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
           className={styles.link}
           href="https://www.themoviedb.org/"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener noreferrer nofollow"
         >
           Powered by TMDB
         </a>

@@ -1,9 +1,5 @@
 import axios from "axios";
-import type { Movie } from "../types/movie";
-
-interface MoviesResponse {
-  results: Movie[];
-}
+import type { MoviesResponse } from "../types/movie";
 
 const api = axios.create({
   baseURL: "https://api.themoviedb.org/3",
@@ -12,14 +8,18 @@ const api = axios.create({
   },
 });
 
-export async function fetchMovies(query: string): Promise<Movie[]> {
-  const response = await api.get<MoviesResponse>("/search/movie", {
+export async function fetchMovies(
+  query: string,
+  page: number
+): Promise<MoviesResponse> {
+  const { data } = await api.get<MoviesResponse>("/search/movie", {
     params: {
       query,
+      page,
       language: "en-US",
       include_adult: false,
     },
   });
 
-  return response.data.results;
+  return data;
 }
